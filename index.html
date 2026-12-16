@@ -13,7 +13,7 @@ body{background:var(--bg);min-height:100vh;color:var(--t);display:flex;flex-dire
 header{background:rgba(255,255,255,.95);padding:1rem 2rem;box-shadow:0 2px 10px rgba(217,119,6,.1);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #fde68a;flex-wrap:wrap;gap:1rem}
 .logo{display:flex;align-items:center;gap:.65rem;font-size:1.45rem;font-weight:800;color:#0f172a;cursor:pointer}
 .logo span{color:var(--p)}
-.nav{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.nav{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .wal{background:#fef3c7;border:1px solid #fcd34d;padding:.4rem 1rem;border-radius:999px;font-weight:700;color:#b45309}
 .box{max-width:960px;width:100%;margin:2.5rem auto;padding:0 1.25rem;flex:1}
 .card{background:var(--c);border-radius:14px;padding:1.5rem;box-shadow:0 4px 12px rgba(180,83,9,.06);border:1px solid #fde68a;margin-bottom:1.5rem}
@@ -24,7 +24,7 @@ input,select,textarea{width:100%;padding:.7rem;margin-bottom:.8rem;border:1px so
 button{width:100%;padding:.7rem;border:none;border-radius:8px;font-weight:700;cursor:pointer;background:var(--p);color:#fff}
 button:disabled{background:#cbd5e1;color:#475569;cursor:not-allowed}
 .ok{background:var(--s)}
-.out{background:transparent;border:1px solid #fcd34d;color:#92400e;width:auto;padding:.4rem .9rem}
+.out{background:transparent;border:1px solid #fcd34d;color:#92400e;width:auto;padding:.4rem .8rem;font-size:.88rem}
 .mod{display:none;position:fixed;inset:0;background:rgba(15,23,42,.9);z-index:50;flex-direction:column}
 .mod.act{display:flex}
 .mbar{background:var(--c);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
@@ -63,6 +63,8 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:auto;border-top:1px soli
 <div><span>Sun</span>Bitclaimer</div>
 </div>
 <div class="nav">
+<button class="out" onclick="openProofs()">💸 Proofs</button>
+<button class="out" onclick="show('adv-sec')">📢 Advertise</button>
 <button class="out" onclick="show('contact-sec')">✉️ Contact</button>
 <div id="unav" class="nav hide">
 <span id="nav-user" style="font-weight:700;color:#92400e"></span>
@@ -106,7 +108,6 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:auto;border-top:1px soli
 <button id="a-btn" style="padding:.85rem;font-size:1rem" onclick="doAuth()">Log In to SunBitclaimer</button>
 </div>
 </div>
-
 <div id="contact-sec" class="hide" style="max-width:550px;margin:0 auto">
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2>✉️ Contact Us</h2><button class="out" onclick="goHome()">← Back</button></div>
@@ -117,14 +118,246 @@ footer{text-align:center;padding:1.8rem 1rem;margin-top:auto;border-top:1px soli
 </div>
 </div>
 
+<div id="proofs-sec" class="hide" style="max-width:760px;margin:0 auto">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2>💸 Latest Payment Proofs</h2><button class="out" onclick="goHome()">← Back</button></div>
+<p style="color:var(--m);font-size:.9rem;margin-bottom:1.2rem">Real-time log of verified payouts sent via FaucetPay.</p>
+<div id="proofs-list">Loading...</div>
+</div>
+</div>
+
+<div id="adv-sec" class="hide" style="max-width:720px;margin:0 auto">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2>📢 Advertise With Us</h2><button class="out" onclick="goHome()">← Back</button></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem">
+<div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:1rem;text-align:center"><strong>Starter</strong><div style="font-size:1.3rem;font-weight:800;color:var(--p);margin:.3rem 0">0.50 USDT</div><small>1,000 Views (5s)</small></div>
+<div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:1rem;text-align:center"><strong>Standard</strong><div style="font-size:1.3rem;font-weight:800;color:var(--p);margin:.3rem 0">1.20 USDT</div><small>2,500 Views (10s)</small></div>
+<div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:1rem;text-align:center"><strong>Pro</strong><div style="font-size:1.3rem;font-weight:800;color:var(--p);margin:.3rem 0">2.50 USDT</div><small>5,000 Views (15s)</small></div>
+</div>
+<div class="ig"><label>Your Email</label><input type="email" id="adv-eml" placeholder="advertiser@example.com"></div>
+<div class="ig"><label>Website URL</label><input type="url" id="adv-url" placeholder="https://yourwebsite.com"></div>
+<div class="ig"><label>Package & Notes</label><textarea id="adv-msg" rows="3" placeholder="e.g. Starter Pack - Title: My Site"></textarea></div>
+<button class="ok" onclick="sendAdv()">Request Campaign</button>
+</div>
+</div>
+
 <div id="terms-sec" class="hide" style="max-width:720px;margin:0 auto">
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2>📜 Terms of Service</h2><button class="out" onclick="goHome()">← Back</button></div>
 <div style="color:#334155;font-size:.92rem;line-height:1.65;display:flex;flex-direction:column;gap:.8rem">
 <p><strong>1. Acceptance:</strong> By creating an account on SunBitclaimer, you agree to these terms.</p>
-<p><strong>2. One Account Per User:</strong> Multiple accounts, bots, VPNs, or automated scripts are strictly prohibited and result in permanent ban.</p>
-<p><strong>3. Withdrawals:</strong> Minimum withdrawal is 10,000 Points via FaucetPay after manual verification.</p>
+<p><strong>2. One Account Per User:</strong> Multiple accounts, bots, VPNs, or automated scripts are prohibited and result in ban.</p>
+<p><strong>3. Withdrawals:</strong> Minimum withdrawal is 10,000 Points via FaucetPay after verification.</p>
 </div>
 </div>
 </div>
 
+<div id="privacy-sec" class="hide" style="max-width:720px;margin:0 auto">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2>🔒 Privacy Policy</h2><button class="out" onclick="goHome()">← Back</button></div>
+<div style="color:#334155;font-size:.92rem;line-height:1.65;display:flex;flex-direction:column;gap:.8rem">
+<p><strong>1. Data Collected:</strong> We collect your email, username, FaucetPay address, and anti-fraud logs.</p>
+<p><strong>2. Usage:</strong> Used solely to manage your account, credit ad views, and process payouts.</p>
+<p><strong>3. Security:</strong> Protected by Supabase and hCaptcha. We never sell your data.</p>
+</div>
+</div>
+</div>
+
+<div id="dash-sec" class="hide">
+<h2 style="margin-bottom:1rem">Available Ads</h2>
+<div class="grid" id="ads-box" style="margin-bottom:2rem"></div>
+
+<div class="card" style="max-width:500px;background:#fffbeb">
+<h3 style="margin-bottom:.4rem">🤝 Invite Friends & Earn 10%</h3>
+<p style="color:var(--m);font-size:.9rem;margin-bottom:1rem">Earn <strong>10% commission</strong> on every ad your referrals view! Invited: <strong id="ref-cnt" style="color:var(--p)">0</strong></p>
+<div style="display:flex;gap:.5rem">
+<input type="text" id="ref-lnk" readonly style="margin-bottom:0;background:#fff;font-size:.85rem">
+<button class="ok" style="width:auto;padding:0 1rem" onclick="copyRef()">Copy</button>
+</div>
+</div>
+
+<div class="card" style="max-width:500px">
+<h3 style="margin-bottom:.5rem">Request FaucetPay Withdrawal</h3>
+<p style="color:var(--m);font-size:.9rem;margin-bottom:1rem">Minimum: 10,000 Points (1,000 Pts = 0.001 USDT)</p>
+<select id="w-cur"><option value="USDT (FaucetPay)">USDT (FaucetPay Email)</option><option value="LTC (FaucetPay)">Litecoin (FaucetPay Email)</option></select>
+<input type="email" id="w-wal" placeholder="Enter your FaucetPay Email Address">
+<input type="number" id="w-amt" placeholder="Points (e.g. 10000)" min="10000">
+<button class="ok" onclick="reqWithdraw()">Submit Withdrawal Request</button>
+</div>
+</div>
+
+<div id="admin-sec" class="hide">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem"><h2>⚙️ Admin Panel</h2><button class="out" onclick="goHome()">← Back</button></div>
+<div class="card">
+<h3 style="margin-bottom:1rem">Add New PTC Ad</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+<input type="text" id="na-t" placeholder="Ad Title"><input type="url" id="na-u" placeholder="Target URL (https://...)">
+<input type="number" id="na-d" placeholder="Duration (sec)" min="3"><input type="number" id="na-r" placeholder="Reward (Pts)" min="1">
+</div>
+<input type="text" id="na-s" placeholder="Description (optional)">
+<button class="ok" onclick="addAd()">+ Publish Ad</button>
+</div>
+<div class="card"><h3 style="margin-bottom:1rem">Manage Ads</h3><div id="adm-ads"></div></div>
+<div class="card"><h3 style="margin-bottom:1rem">Pending Withdrawals</h3><div id="adm-w"></div></div>
+<div class="card"><h3 style="margin-bottom:1rem">Contact Messages</h3><div id="adm-m"></div></div>
+</div>
+</div>
+
+<footer>
+<div class="flinks"><a onclick="goHome()">Home</a><a onclick="openProofs()">Payment Proofs</a><a onclick="show('adv-sec')">Advertise</a><a onclick="show('terms-sec')">Terms</a><a onclick="show('privacy-sec')">Privacy</a><a onclick="show('contact-sec')">Contact</a></div>
+<p>© 2026 SunBitclaimer. All rights reserved.</p>
+</footer>
+
+<div class="mod" id="ad-mod">
+<div class="mbar"><strong id="m-tit">Loading...</strong><div class="pcon"><div class="pbar" id="p-bar"></div></div><span id="t-txt" style="font-weight:700">Wait...</span></div>
+<div style="flex-grow:1;display:flex;align-items:center;justify-content:center;padding:2rem">
+<div class="card" style="max-width:600px;text-align:center;padding:3rem"><h2 id="p-head" style="margin-bottom:1rem"></h2><p style="color:var(--m);margin-bottom:1.5rem">Stay on this tab until the timer finishes.</p><a id="p-lnk" href="#" target="_blank" style="color:var(--p);font-weight:bold">Open advertiser website ↗</a></div>
+</div>
+</div>
+<script>
+const sb = window.supabase.createClient('https://supabase.co', 'sb_publishable__TPWi6Coc6k92dg0XK-ehg_Kgmhjdf5');
+let user = null, bal = 0, tmr = null, cap = null, mode = 'login';
+
+const urlP = new URLSearchParams(window.location.search);
+const refC = urlP.get('ref') || '';
+if (refC) localStorage.setItem('sun_ref', refC);
+
+function onCap(t) { cap = t; }
+function copyRef() { const i = document.getElementById('ref-lnk'); i.select(); navigator.clipboard.writeText(i.value); alert('Referral link copied!'); }
+
+function show(id) {
+    new Array('auth-sec','contact-sec','proofs-sec','adv-sec','terms-sec','privacy-sec','dash-sec','admin-sec').forEach(function(s) {
+        const el = document.getElementById(s);
+        if (el) el.classList.add('hide');
+    });
+    const t = document.getElementById(id);
+    if (t) { t.classList.remove('hide'); window.scrollTo(0, 0); }
+}
+
+function goHome() { if (user) { show('dash-sec'); loadDash(); } else { show('auth-sec'); loadStats(); } }
+function openAdmin() { show('admin-sec'); loadAdmin(); }
+
+function setMode(m) {
+    mode = m;
+    document.getElementById('t-log').classList.toggle('act', m === 'login');
+    document.getElementById('t-sig').classList.toggle('act', m === 'signup');
+    const h = document.getElementById('a-tit'), s = document.getElementById('a-sub'), b = document.getElementById('a-btn'), u = document.getElementById('g-usr'), r = document.getElementById('g-rep');
+    if (m === 'login') { h.textContent='Welcome back'; s.textContent='Enter your credentials to access your dashboard.'; b.textContent='Log In to SunBitclaimer'; b.classList.remove('ok'); u.classList.add('hide'); r.classList.add('hide'); }
+    else { h.textContent='Create an account'; s.textContent='Join SunBitclaimer for free and start claiming crypto.'; b.textContent='Create Free Account'; b.classList.add('ok'); u.classList.remove('hide'); r.classList.remove('hide'); }
+}
+
+async function loadStats() {
+    const r = await sb.rpc('get_public_stats');
+    document.getElementById('s-usr').textContent = (!r.error && r.data) ? Number(r.data.users_count || 0).toLocaleString() : '0';
+    document.getElementById('s-pay').textContent = (!r.error && r.data) ? Number(r.data.payouts_count || 0).toLocaleString() : '0';
+}
+loadStats(); setInterval(loadStats, 30000);
+
+sb.auth.onAuthStateChange(function(e, s) {
+    user = s ? s.user : null;
+    if (user) { document.getElementById('unav').classList.remove('hide'); goHome(); }
+    else { document.getElementById('unav').classList.add('hide'); document.getElementById('adm-btn').classList.add('hide'); goHome(); }
+});
+
+async function doAuth() {
+    const e = document.getElementById('eml').value.trim(), p = document.getElementById('pwd').value;
+    if (!e || !p) return alert('Enter email and password.');
+    let u = '';
+    if (mode === 'signup') {
+        u = document.getElementById('usr').value.trim();
+        if (u.length < 3) return alert('Username min 3 chars.');
+        if (p !== document.getElementById('rep').value) return alert('Passwords do not match!');
+    }
+    if (!cap) return alert('Complete CAPTCHA first.');
+    const res = mode === 'login'
+        ? await sb.auth.signInWithPassword({ email: e, password: p, options: { captchaToken: cap } })
+        : await sb.auth.signUp({ email: e, password: p, options: { captchaToken: cap, data: { username: u, referred_by: localStorage.getItem('sun_ref') || '' } } });
+    if (window.hcaptcha) window.hcaptcha.reset(); cap = null;
+    if (res.error) alert('Error: ' + res.error.message);
+    else if (mode === 'signup') { alert('Registration successful! Check email or log in.'); document.getElementById('usr').value=''; document.getElementById('rep').value=''; loadStats(); }
+}
+
+async function sendContact() {
+    const n = document.getElementById('c-name').value.trim(), e = document.getElementById('c-eml').value.trim(), m = document.getElementById('c-msg').value.trim();
+    if (!n || !e || !m) return alert('Fill all fields.');
+    const r = await sb.from('contact_messages').insert(new Array({ name: n, email: e, message: m }));
+    if (r.error) alert('Error: ' + r.error.message);
+    else { alert('Message sent!'); document.getElementById('c-name').value=''; document.getElementById('c-eml').value=''; document.getElementById('c-msg').value=''; goHome(); }
+}
+
+async function sendAdv() {
+    const e = document.getElementById('adv-eml').value.trim(), u = document.getElementById('adv-url').value.trim(), m = document.getElementById('adv-msg').value.trim();
+    if (!e || !u || !m) return alert('Fill all fields.');
+    const r = await sb.from('contact_messages').insert(new Array({ name: 'ADVERTISER', email: e, message: 'URL: ' + u + ' | ' + m }));
+    if (r.error) alert('Error: ' + r.error.message);
+    else { alert('Campaign request sent!'); document.getElementById('adv-eml').value=''; document.getElementById('adv-url').value=''; document.getElementById('adv-msg').value=''; goHome(); }
+}
+
+async function openProofs() {
+    show('proofs-sec');
+    const b = document.getElementById('proofs-list'); b.textContent = 'Loading...';
+    const r = await sb.rpc('get_payment_proofs');
+    const list = (!r.error && r.data) ? r.data : new Array();
+    b.textContent = '';
+    if (!list.length) { b.textContent = 'No payouts processed yet.'; return; }
+    list.forEach(function(p) {
+        const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid #fef3c7';
+        const l = document.createElement('div'); l.textContent = p.masked_wallet + ' (' + p.currency + ')';
+        const rg = document.createElement('div'); rg.style.cssText = 'font-weight:700;color:var(--s)'; rg.textContent = p.amount.toLocaleString() + ' Pts • Paid';
+        row.append(l, rg); b.appendChild(row);
+    });
+}
+
+async function logout() { await sb.auth.signOut(); }
+
+async function loadDash() {
+    const p = await sb.from('profiles').select('balance,is_admin,username').eq('id', user.id).single();
+    if (p.data) {
+        bal = p.data.balance; document.getElementById('bal').textContent = bal;
+        if (p.data.username) document.getElementById('nav-user').textContent = '👋 ' + p.data.username;
+        if (p.data.is_admin) document.getElementById('adm-btn').classList.remove('hide');
+        document.getElementById('ref-lnk').value = window.location.origin + window.location.pathname + '?ref=' + encodeURIComponent(p.data.username || '');
+        const rc = await sb.rpc('get_my_referrals_count');
+        if (!rc.error) document.getElementById('ref-cnt').textContent = rc.data;
+    }
+    const ads = await sb.from('ads').select('*').eq('active', true);
+    const clk = await sb.from('ad_clicks').select('ad_id').eq('user_id', user.id);
+    const set = new Set((clk.data || new Array()).map(function(c) { return c.ad_id; }));
+    const box = document.getElementById('ads-box'); box.textContent = '';
+    const list = ads.data || new Array();
+    if (!list.length) { box.textContent = 'No ads available.'; return; }
+    list.forEach(function(a) {
+        const d = set.has(a.id), c = document.createElement('div'); c.className = 'card ad';
+        const t = document.createElement('div'), h = document.createElement('h3'); h.textContent = a.title;
+        const desc = document.createElement('p'); desc.style.cssText = 'color:var(--m);font-size:.9rem;margin-top:.4rem'; desc.textContent = a.description || 'Visit website to earn points'; t.append(h, desc);
+        const b = document.createElement('div'), m = document.createElement('div'); m.className = 'meta';
+        const s1 = document.createElement('span'); s1.textContent = '⏱ ' + a.duration + 's';
+        const s2 = document.createElement('span'); s2.style.color = 'var(--s)'; s2.textContent = '+' + a.reward + ' Pts'; m.append(s1, s2);
+        const btn = document.createElement('button'); btn.disabled = d; btn.textContent = d ? 'Viewed' : 'View Ad'; btn.onclick = function() { startAd(a.id, a.title, a.url, a.duration, a.reward); };
+        b.append(m, btn); c.append(t, b); box.appendChild(c);
+    });
+}
+
+function startAd(id, t, u, d, r) {
+    const mod = document.getElementById('ad-mod'), bar = document.getElementById('p-bar'), txt = document.getElementById('t-txt');
+    document.getElementById('m-tit').textContent = t; document.getElementById('p-head').textContent = t; document.getElementById('p-lnk').href = u;
+    bar.style.width = '0%'; txt.textContent = d + 's'; mod.classList.add('act');
+    let el = 0; clearInterval(tmr);
+    tmr = setInterval(async function() {
+        if (document.hidden) return; el++;
+        bar.style.width = Math.min((el / d) * 100, 100) + '%'; txt.textContent = Math.max(d - el, 0) + 's';
+        if (el >= d) { clearInterval(tmr); txt.textContent = 'Crediting...'; const res = await sb.rpc('claim_ad_reward', { p_ad_id: id }); if (res.error) alert(res.error.message); else alert('Earned ' + r + ' Pts!'); mod.classList.remove('act'); loadDash(); }
+    }, 1000);
+}
+
+async function reqWithdraw() {
+    const c = document.getElementById('w-cur').value, w = document.getElementById('w-wal').value.trim(), a = parseInt(document.getElementById('w-amt').value, 10);
+    if (!w || isNaN(a) || a < 10000 || a > bal) return alert('Check email, min 10,000 Pts, and balance.');
+    const res = await sb.rpc('request_withdrawal', { p_currency: c, p_wallet: w, p_amount: a });
+    if (res.error) alert(res.error.message); else { alert('Withdrawal submitted!'); document.getElementById('w-wal').value=''; document.getElementById('w-amt').value=''; loadDash(); }
+}
+
+async function loadAdmin() {
+    const ads = await sb.from('ads').select('*').order('created_at', { ascending: false });
+    const al = document.getElementById('adm-ads'); al.textContent = '';
+    (ads.data || new Array()).forEach(function(a) {
